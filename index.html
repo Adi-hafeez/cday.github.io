@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>A Sweet Gift for You 🎁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Cover Page Styles */
+        .cover-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(255, 20, 147, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(138, 43, 226, 0.4) 0%, transparent 50%),
+                linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .cover-page.fade-out {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .cover-content {
+            text-align: center;
+            animation: coverFadeIn 1.5s ease-out;
+        }
+
+        @keyframes coverFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cover-title {
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 
+                0 0 20px rgba(255, 20, 147, 0.8),
+                0 0 40px rgba(255, 105, 180, 0.6),
+                0 0 60px rgba(255, 20, 147, 0.4);
+            animation: titleGlow 3s ease-in-out infinite, float 3s ease-in-out infinite;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 20px rgba(255, 20, 147, 0.8),
+                    0 0 40px rgba(255, 105, 180, 0.6),
+                    0 0 60px rgba(255, 20, 147, 0.4);
+            }
+            50% {
+                text-shadow: 
+                    0 0 30px rgba(255, 20, 147, 1),
+                    0 0 60px rgba(255, 105, 180, 0.8),
+                    0 0 90px rgba(255, 20, 147, 0.6);
+            }
+        }
+
+        .cover-emoji {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: emojiFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 105, 180, 0.8));
+        }
+
+        @keyframes emojiFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .cover-subtitle {
+            font-size: 1.8rem;
+            color: rgba(255, 192, 203, 0.95);
+            margin-bottom: 3rem;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            animation: subtitlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes subtitlePulse {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; }
+        }
+
+        .enter-button {
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            color: #fff;
+            background: linear-gradient(135deg, #FF1493, #FF69B4, #FF1493);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            box-shadow: 
+                0 10px 40px rgba(255, 20, 147, 0.6),
+                inset 0 -3px 10px rgba(0, 0, 0, 0.3),
+                inset 0 3px 10px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            animation: buttonGlow 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .enter-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 50px rgba(255, 20, 147, 0.8),
+                inset 0 -3px 10px rgba(0, 0, 0, 0.3),
+                inset 0 3px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .enter-button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .cover-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: floatUpHeart 8s ease-in infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+        }
+
+        @keyframes floatUpHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* Main Page Styles */
+        .main-page {
+            width: 100%;
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 157, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(196, 69, 105, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.15) 0%, transparent 40%),
+                linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 
+                0 0 20px rgba(255, 107, 157, 0.6),
+                0 0 40px rgba(255, 107, 157, 0.4);
+            animation: fadeIn 1s ease-in, glow 2s ease-in-out infinite;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 20px rgba(255, 107, 157, 0.6), 
+                    0 0 40px rgba(255, 107, 157, 0.4); 
+            }
+            50% { 
+                text-shadow: 
+                    0 0 30px rgba(255, 107, 157, 0.8), 
+                    0 0 60px rgba(255, 107, 157, 0.6); 
+            }
+        }
+
+        .instruction {
+            color: rgba(255, 215, 0, 0.9);
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            animation: fadeIn 1.5s ease-in, pulse 2s ease-in-out infinite;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .gift-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: transform 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-container:hover:not(.opening):not(.opened) {
+            transform: translateY(-10px);
+        }
+
+        .gift-container:active:not(.opening):not(.opened) {
+            transform: scale(0.95);
+        }
+
+        .gift-box {
+            position: absolute;
+            width: 240px;
+            height: 180px;
+            left: 50%;
+            top: 55%;
+            transform: translate(-50%, -50%);
+            transform-style: preserve-3d;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .gift-container.opened .gift-box {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .box-face {
+            position: absolute;
+            background: linear-gradient(145deg, #8B0000, #DC143C, #8B0000);
+            border: 3px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .box-front, .box-back {
+            width: 240px;
+            height: 180px;
+        }
+
+        .box-front {
+            transform: translateZ(120px);
+            box-shadow: 
+                inset -10px -10px 30px rgba(0,0,0,0.3),
+                inset 10px 10px 30px rgba(255,255,255,0.1),
+                0 30px 80px rgba(255, 107, 157, 0.4);
+        }
+
+        .box-back {
+            transform: translateZ(-120px) rotateY(180deg);
+            box-shadow: inset -10px -10px 30px rgba(0,0,0,0.3);
+        }
+
+        .box-left, .box-right {
+            width: 240px;
+            height: 180px;
+            transform-origin: left;
+        }
+
+        .box-left {
+            transform: rotateY(-90deg) translateX(-120px);
+            box-shadow: inset -10px -10px 30px rgba(0,0,0,0.4);
+        }
+
+        .box-right {
+            transform: rotateY(90deg) translateX(120px);
+            box-shadow: inset 10px -10px 30px rgba(0,0,0,0.4);
+        }
+
+        .box-top, .box-bottom {
+            width: 240px;
+            height: 240px;
+        }
+
+        .box-top {
+            transform: rotateX(90deg) translateZ(60px);
+            box-shadow: inset -10px -10px 30px rgba(0,0,0,0.3);
+        }
+
+        .box-bottom {
+            transform: rotateX(-90deg) translateZ(120px);
+        }
+
+        .ribbon {
+            position: absolute;
+            background: linear-gradient(145deg, #FFD700, #FFA500, #FFD700);
+            box-shadow: 
+                inset -2px -2px 10px rgba(0,0,0,0.3),
+                inset 2px 2px 10px rgba(255,255,255,0.5),
+                0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .ribbon-v {
+            width: 40px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .ribbon-h {
+            width: 100%;
+            height: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .bow {
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 80px;
+            filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 0.6));
+        }
+
+        .bow-loop {
+            position: absolute;
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+            border-radius: 50% 50% 0 50%;
+            box-shadow: 
+                inset -5px -5px 15px rgba(0,0,0,0.3),
+                inset 5px 5px 15px rgba(255,255,255,0.5);
+        }
+
+        .bow-loop.left {
+            left: 0;
+            transform: rotate(-35deg);
+        }
+
+        .bow-loop.right {
+            right: 0;
+            transform: rotate(35deg) scaleX(-1);
+        }
+
+        .bow-knot {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: radial-gradient(circle, #FFD700, #FFA500);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 
+                inset -3px -3px 10px rgba(0,0,0,0.4),
+                inset 3px 3px 10px rgba(255,255,255,0.6),
+                0 0 30px rgba(255, 215, 0, 0.8);
+            z-index: 2;
+        }
+
+        .bow-tail {
+            position: absolute;
+            width: 25px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            top: 60%;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            box-shadow: -2px 5px 10px rgba(0,0,0,0.3);
+        }
+
+        .bow-tail.left {
+            left: 15px;
+            transform: rotate(-20deg);
+        }
+
+        .bow-tail.right {
+            right: 15px;
+            transform: rotate(20deg);
+        }
+
+        .gift-lid {
+            position: absolute;
+            width: 260px;
+            height: 70px;
+            left: 50%;
+            top: 55%;
+            transform: translate(-50%, -230%);
+            transform-style: preserve-3d;
+            transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: bottom center;
+        }
+
+        .lid-face {
+            position: absolute;
+            background: linear-gradient(145deg, #8B0000, #DC143C, #8B0000);
+            border: 3px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .lid-front, .lid-back {
+            width: 260px;
+            height: 70px;
+        }
+
+        .lid-front {
+            transform: translateZ(130px);
+            box-shadow: 
+                inset -10px -10px 30px rgba(0,0,0,0.3),
+                inset 10px 10px 30px rgba(255,255,255,0.1);
+        }
+
+        .lid-back {
+            transform: translateZ(-130px) rotateY(180deg);
+        }
+
+        .lid-left, .lid-right {
+            width: 260px;
+            height: 70px;
+        }
+
+        .lid-left {
+            transform: rotateY(-90deg) translateX(-130px);
+        }
+
+        .lid-right {
+            transform: rotateY(90deg) translateX(130px);
+        }
+
+        .lid-top {
+            width: 260px;
+            height: 260px;
+            transform: rotateX(90deg) translateZ(0px);
+            background: linear-gradient(145deg, #8B0000, #DC143C);
+            box-shadow: 
+                inset -10px -10px 30px rgba(0,0,0,0.3),
+                inset 10px 10px 30px rgba(255,255,255,0.1),
+                0 -5px 40px rgba(255, 107, 157, 0.4);
+        }
+
+        .lid-ribbon {
+            position: absolute;
+            background: linear-gradient(145deg, #FFD700, #FFA500, #FFD700);
+            box-shadow: inset -2px -2px 10px rgba(0,0,0,0.3);
+        }
+
+        .lid-ribbon-v {
+            width: 40px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .lid-ribbon-h {
+            width: 100%;
+            height: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .gift-container.opening .gift-lid {
+            transform: translate(-50%, -450%) rotateX(-140deg);
+            opacity: 0;
+        }
+
+        .chocolate-container {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0) rotateY(0deg);
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-container.opened .chocolate-container {
+            transform: translate(-50%, -50%) scale(1) rotateY(360deg);
+            opacity: 1;
+            transition-delay: 0.8s;
+        }
+
+        .chocolate {
+            position: relative;
+            width: 280px;
+            height: 320px;
+            margin: 0 auto;
+            animation: float 3s ease-in-out infinite, popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: drop-shadow(0 30px 70px rgba(255, 20, 147, 0.6));
+        }
+
+        .chocolate-bar {
+            position: absolute;
+            width: 200px;
+            height: 300px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) perspective(1000px) rotateY(-12deg) rotateX(5deg);
+            background: linear-gradient(145deg, 
+                #2C1810 0%,
+                #4A2511 15%,
+                #6B3410 30%,
+                #8B4513 45%,
+                #6B3410 60%,
+                #4A2511 80%,
+                #2C1810 100%);
+            border-radius: 25px;
+            box-shadow: 
+                inset -5px -5px 30px rgba(0, 0, 0, 0.7),
+                inset 5px 5px 30px rgba(139, 69, 19, 0.3),
+                0 25px 60px rgba(255, 20, 147, 0.5),
+                0 0 80px rgba(255, 105, 180, 0.4),
+                0 0 120px rgba(255, 20, 147, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: barGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes barGlow {
+            0%, 100% {
+                box-shadow: 
+                    inset -5px -5px 30px rgba(0, 0, 0, 0.7),
+                    inset 5px 5px 30px rgba(139, 69, 19, 0.3),
+                    0 25px 60px rgba(255, 20, 147, 0.5),
+                    0 0 80px rgba(255, 105, 180, 0.4),
+                    0 0 120px rgba(255, 20, 147, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    inset -5px -5px 30px rgba(0, 0, 0, 0.7),
+                    inset 5px 5px 30px rgba(139, 69, 19, 0.3),
+                    0 25px 60px rgba(255, 20, 147, 0.7),
+                    0 0 100px rgba(255, 105, 180, 0.6),
+                    0 0 150px rgba(255, 20, 147, 0.4);
+            }
+        }
+
+        .chocolate-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 40%;
+            top: 0;
+            background: linear-gradient(135deg, 
+                #FF1493 0%,
+                #FF69B4 15%,
+                #FFB6C1 25%,
+                #FF1493 35%,
+                #FF69B4 50%,
+                #FFB6C1 65%,
+                #FF69B4 80%,
+                #FF1493 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 65%, 95% 100%, 85% 90%, 75% 95%, 65% 88%, 50% 98%, 35% 88%, 25% 95%, 15% 90%, 5% 100%, 0 65%);
+            box-shadow: 
+                inset 0 -3px 15px rgba(0, 0, 0, 0.4),
+                inset 0 3px 15px rgba(255, 255, 255, 0.5),
+                0 8px 30px rgba(255, 20, 147, 0.7),
+                0 0 40px rgba(255, 105, 180, 0.5);
+            z-index: 2;
+            animation: wrapperPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes wrapperPulse {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+        }
+
+        .wrapper-shine {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, 
+                transparent 0%,
+                transparent 35%,
+                rgba(255, 255, 255, 0.6) 50%,
+                transparent 65%,
+                transparent 100%);
+            animation: wrapperGlisten 2.5s ease-in-out infinite;
+        }
+
+        @keyframes wrapperGlisten {
+            0%, 100% { transform: translateX(-120%); }
+            50% { transform: translateX(120%); }
+        }
+
+        .wrapper-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+        }
+
+        .chocolate-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 5px;
+            padding: 18px;
+            top: 40%;
+        }
+
+        .chocolate-piece {
+            background: linear-gradient(145deg, 
+                #6B3410 0%,
+                #8B4513 20%,
+                #A0522D 40%,
+                #8B4513 60%,
+                #6B3410 100%);
+            border-radius: 10px;
+            box-shadow: 
+                inset -3px -3px 12px rgba(0, 0, 0, 0.8),
+                inset 3px 3px 12px rgba(160, 82, 45, 0.6),
+                0 3px 6px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: pieceShimmer 4s ease-in-out infinite;
+            animation-delay: calc(var(--delay) * 0.1s);
+        }
+
+        .chocolate-piece:nth-child(1) { --delay: 0; }
+        .chocolate-piece:nth-child(2) { --delay: 1; }
+        .chocolate-piece:nth-child(3) { --delay: 2; }
+        .chocolate-piece:nth-child(4) { --delay: 3; }
+        .chocolate-piece:nth-child(5) { --delay: 4; }
+        .chocolate-piece:nth-child(6) { --delay: 5; }
+        .chocolate-piece:nth-child(7) { --delay: 6; }
+        .chocolate-piece:nth-child(8) { --delay: 7; }
+        .chocolate-piece:nth-child(9) { --delay: 8; }
+        .chocolate-piece:nth-child(10) { --delay: 9; }
+        .chocolate-piece:nth-child(11) { --delay: 10; }
+        .chocolate-piece:nth-child(12) { --delay: 11; }
+        .chocolate-piece:nth-child(13) { --delay: 12; }
+        .chocolate-piece:nth-child(14) { --delay: 13; }
+        .chocolate-piece:nth-child(15) { --delay: 14; }
+        .chocolate-piece:nth-child(16) { --delay: 15; }
+        .chocolate-piece:nth-child(17) { --delay: 16; }
+        .chocolate-piece:nth-child(18) { --delay: 17; }
+
+        @keyframes pieceShimmer {
+            0%, 100% {
+                box-shadow: 
+                    inset -3px -3px 12px rgba(0, 0, 0, 0.8),
+                    inset 3px 3px 12px rgba(160, 82, 45, 0.6),
+                    0 3px 6px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                box-shadow: 
+                    inset -3px -3px 12px rgba(0, 0, 0, 0.8),
+                    inset 3px 3px 12px rgba(205, 133, 63, 0.8),
+                    0 3px 6px rgba(255, 105, 180, 0.3);
+            }
+        }
+
+        .chocolate-piece::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 50%;
+            height: 50%;
+            background: radial-gradient(circle, rgba(205, 133, 63, 0.7), transparent 70%);
+            border-radius: 50%;
+            filter: blur(3px);
+        }
+
+        .chocolate-shine-main {
+            position: absolute;
+            width: 70px;
+            height: 100px;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 0.2), transparent 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 30%;
+            filter: blur(10px);
+            animation: shimmer 3s ease-in-out infinite;
+            transform: rotate(-20deg);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .magic-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            background: radial-gradient(circle at 50% 50%, 
+                rgba(255, 20, 147, 0.3) 0%, 
+                rgba(255, 105, 180, 0.2) 30%, 
+                transparent 70%);
+            animation: magicPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes magicPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .sparkle-decoration {
+            position: absolute;
+            font-size: 28px;
+            animation: rotateSpark 3s linear infinite;
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 1));
+        }
+
+        .sparkle-decoration:nth-child(1) {
+            top: -15px;
+            left: -15px;
+            animation-delay: 0s;
+        }
+
+        .sparkle-decoration:nth-child(2) {
+            top: -15px;
+            right: -15px;
+            animation-delay: 0.4s;
+        }
+
+        .sparkle-decoration:nth-child(3) {
+            bottom: 30px;
+            left: -15px;
+            animation-delay: 0.8s;
+        }
+
+        .sparkle-decoration:nth-child(4) {
+            bottom: 30px;
+            right: -15px;
+            animation-delay: 1.2s;
+        }
+
+        .sparkle-decoration:nth-child(5) {
+            top: 40%;
+            left: -25px;
+            animation-delay: 0.6s;
+            font-size: 32px;
+        }
+
+        .sparkle-decoration:nth-child(6) {
+            top: 40%;
+            right: -25px;
+            animation-delay: 1s;
+            font-size: 32px;
+        }
+
+        .sparkle-decoration:nth-child(7) {
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 1.4s;
+            font-size: 24px;
+        }
+
+        .sparkle-decoration:nth-child(8) {
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 1.8s;
+            font-size: 24px;
+        }
+
+        @keyframes rotateSpark {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: rotate(180deg) scale(1.5);
+                opacity: 1;
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.2) rotate(15deg);
+            }
+            80% {
+                transform: scale(0.95) rotate(-5deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-top: 3rem;
+            font-style: italic;
+            text-shadow: 
+                0 0 10px rgba(255, 107, 157, 0.8),
+                0 0 20px rgba(255, 107, 157, 0.6),
+                0 5px 15px rgba(0,0,0,0.5);
+            animation: fadeIn 1s ease-in;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .message small {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.7em;
+            color: rgba(255, 215, 0, 0.9);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.8), transparent);
+            border-radius: 50%;
+            animation: particleFloat 4s infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-400px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 25px;
+            opacity: 0;
+            animation: floatHeart 4s ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.8));
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-400px) scale(1.5) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cover-title {
+                font-size: 2.5rem;
+            }
+            .cover-emoji {
+                font-size: 4.5rem;
+            }
+            .cover-subtitle {
+                font-size: 1.4rem;
+                padding: 0 20px;
+            }
+            .enter-button {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+            .title {
+                font-size: 2.2rem;
+                margin-bottom: 0.8rem;
+            }
+            .instruction {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+            .message {
+                font-size: 1.4rem;
+                margin-top: 2rem;
+            }
+            .gift-container {
+                width: 280px;
+                height: 280px;
+                transform: scale(0.85);
+            }
+            .chocolate {
+                width: 240px;
+                height: 280px;
+                transform: scale(0.9);
+            }
+            .chocolate-bar {
+                width: 170px;
+                height: 260px;
+            }
+            .chocolate-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(6, 1fr);
+                gap: 4px;
+                padding: 14px;
+            }
+            .sparkle-decoration {
+                font-size: 20px;
+            }
+            .sparkle-decoration:nth-child(5),
+            .sparkle-decoration:nth-child(6) {
+                font-size: 24px;
+            }
+            .sparkle-decoration:nth-child(7),
+            .sparkle-decoration:nth-child(8) {
+                font-size: 18px;
+            }
+            .gift-box {
+                width: 200px;
+                height: 150px;
+            }
+            .box-front, .box-back {
+                width: 200px;
+                height: 150px;
+            }
+            .box-left, .box-right {
+                width: 200px;
+                height: 150px;
+            }
+            .box-top, .box-bottom {
+                width: 200px;
+                height: 200px;
+            }
+            .box-front {
+                transform: translateZ(100px);
+            }
+            .box-back {
+                transform: translateZ(-100px) rotateY(180deg);
+            }
+            .box-left {
+                transform: rotateY(-90deg) translateX(-100px);
+            }
+            .box-right {
+                transform: rotateY(90deg) translateX(100px);
+            }
+            .box-top {
+                transform: rotateX(90deg) translateZ(50px);
+            }
+            .box-bottom {
+                transform: rotateX(-90deg) translateZ(100px);
+            }
+            .gift-lid {
+                width: 220px;
+                height: 60px;
+            }
+            .lid-front, .lid-back {
+                width: 220px;
+                height: 60px;
+            }
+            .lid-left, .lid-right {
+                width: 220px;
+                height: 60px;
+            }
+            .lid-top {
+                width: 220px;
+                height: 220px;
+            }
+            .lid-front {
+                transform: translateZ(110px);
+            }
+            .lid-back {
+                transform: translateZ(-110px) rotateY(180deg);
+            }
+            .lid-left {
+                transform: rotateY(-90deg) translateX(-110px);
+            }
+            .lid-right {
+                transform: rotateY(90deg) translateX(110px);
+            }
+            .bow {
+                top: -60px;
+                width: 100px;
+                height: 70px;
+            }
+            .bow-loop {
+                width: 45px;
+                height: 55px;
+            }
+            .bow-knot {
+                width: 30px;
+                height: 30px;
+            }
+            .bow-tail {
+                width: 22px;
+                height: 45px;
+            }
+            .ribbon {
+                width: 35px;
+            }
+            .ribbon-h {
+                height: 35px;
+            }
+            .lid-ribbon-v {
+                width: 35px;
+            }
+            .lid-ribbon-h {
+                height: 35px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .cover-title {
+                font-size: 2rem;
+            }
+            .cover-emoji {
+                font-size: 3.5rem;
+            }
+            .cover-subtitle {
+                font-size: 1.2rem;
+            }
+            .enter-button {
+                padding: 12px 35px;
+                font-size: 1.1rem;
+            }
+            .title {
+                font-size: 1.8rem;
+            }
+            .instruction {
+                font-size: 1rem;
+                padding: 0 20px;
+            }
+            .message {
+                font-size: 1.2rem;
+                padding: 0 20px;
+            }
+            .gift-container {
+                width: 250px;
+                height: 250px;
+                transform: scale(0.75);
+            }
+            .chocolate {
+                width: 220px;
+                height: 260px;
+                transform: scale(0.85);
+            }
+            .chocolate-bar {
+                width: 160px;
+                height: 240px;
+            }
+            .chocolate-grid {
+                gap: 3px;
+                padding: 12px;
+            }
+            .sparkle-decoration {
+                font-size: 18px;
+            }
+            .sparkle-decoration:nth-child(5),
+            .sparkle-decoration:nth-child(6) {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-height: 700px) and (max-width: 600px) {
+            .cover-title {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            .cover-emoji {
+                font-size: 3.5rem;
+                margin-bottom: 1rem;
+            }
+            .cover-subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 2rem;
+            }
+            .title {
+                font-size: 1.8rem;
+                margin-bottom: 0.5rem;
+            }
+            .instruction {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            .gift-container {
+                transform: scale(0.7);
+            }
+            .message {
+                font-size: 1.2rem;
+                margin-top: 1.5rem;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .cover-title {
+                font-size: 3rem;
+            }
+            .cover-subtitle {
+                font-size: 1.6rem;
+            }
+            .title {
+                font-size: 2.5rem;
+            }
+            .instruction {
+                font-size: 1.2rem;
+            }
+            .gift-container {
+                width: 320px;
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page" id="coverPage">
+        <div class="cover-hearts" id="coverHearts"></div>
+        <div class="cover-content">
+            <div class="cover-emoji">💝</div>
+            <h1 class="cover-title"></h1>
+            <p class="cover-subtitle">I have something special for My Babe.</p>
+            <button class="enter-button" id="enterButton">Open</button>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <div class="main-page">
+        <div class="stars" id="stars"></div>
+        <div class="particles" id="particles"></div>
+        
+        <div class="container">
+            <h1 class="title">Happy Chocolate Day Baby!🍫💝</h1>
+            <p class="instruction" id="instruction"></p>
+            
+            <div class="gift-container" id="giftContainer">
+                <div class="gift-lid">
+                    <div class="lid-face lid-front">
+                        <div class="lid-ribbon lid-ribbon-v"></div>
+                        <div class="lid-ribbon lid-ribbon-h"></div>
+                    </div>
+                    <div class="lid-face lid-back"></div>
+                    <div class="lid-face lid-left"></div>
+                    <div class="lid-face lid-right"></div>
+                    <div class="lid-face lid-top">
+                        <div class="lid-ribbon lid-ribbon-v"></div>
+                        <div class="lid-ribbon lid-ribbon-h"></div>
+                        <div class="bow">
+                            <div class="bow-loop left"></div>
+                            <div class="bow-loop right"></div>
+                            <div class="bow-knot"></div>
+                            <div class="bow-tail left"></div>
+                            <div class="bow-tail right"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gift-box">
+                    <div class="box-face box-front">
+                        <div class="ribbon ribbon-v"></div>
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="box-face box-back">
+                        <div class="ribbon ribbon-v"></div>
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="box-face box-left">
+                        <div class="ribbon ribbon-v"></div>
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="box-face box-right">
+                        <div class="ribbon ribbon-v"></div>
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="box-face box-top"></div>
+                    <div class="box-face box-bottom"></div>
+                </div>
+                
+                <div class="chocolate-container">
+                    <div class="chocolate">
+                        <div class="sparkles">
+                            <div class="sparkle-decoration">✨</div>
+                            <div class="sparkle-decoration">✨</div>
+                            <div class="sparkle-decoration">✨</div>
+                            <div class="sparkle-decoration">✨</div>
+                            <div class="sparkle-decoration">💫</div>
+                            <div class="sparkle-decoration">💫</div>
+                            <div class="sparkle-decoration">⭐</div>
+                            <div class="sparkle-decoration">⭐</div>
+                        </div>
+                        <div class="chocolate-bar">
+                            <div class="magic-glow"></div>
+                            <div class="chocolate-wrapper">
+                                <div class="wrapper-pattern"></div>
+                                <div class="wrapper-shine"></div>
+                            </div>
+                            <div class="chocolate-grid">
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                                <div class="chocolate-piece"></div>
+                            </div>
+                            <div class="chocolate-shine-main"></div>
+                        </div>
+                    </div>
+                    <p class="message">
+                        You're sweeter than<br>any chocolate could ever be 💕<br>I Love You My Princess.🌎💖
+                        <small>Forever yours, always ✨</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const coverPage = document.getElementById('coverPage');
+        const enterButton = document.getElementById('enterButton');
+        const coverHearts = document.getElementById('coverHearts');
+        const giftContainer = document.getElementById('giftContainer');
+        const instruction = document.getElementById('instruction');
+        const particlesContainer = document.getElementById('particles');
+        const starsContainer = document.getElementById('stars');
+        
+        let isOpened = false;
+
+        // Create floating hearts on cover page
+        function createCoverHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+            coverHearts.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Create hearts periodically
+        const coverHeartInterval = setInterval(createCoverHeart, 800);
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createCoverHeart, i * 300);
+        }
+
+        // Enter button click
+        enterButton.addEventListener('click', function() {
+            coverPage.classList.add('fade-out');
+            clearInterval(coverHeartInterval);
+            setTimeout(() => {
+                coverPage.style.display = 'none';
+            }, 1000);
+        });
+
+        // Create stars background
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        giftContainer.addEventListener('click', function() {
+            if (!isOpened) {
+                isOpened = true;
+                this.classList.add('opening');
+                instruction.style.opacity = '0';
+                instruction.style.transform = 'translateY(-20px)';
+                instruction.style.transition = 'all 0.5s ease';
+                
+                // Create magical particles
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        createParticle();
+                    }, i * 30);
+                }
+                
+                setTimeout(() => {
+                    this.classList.remove('opening');
+                    this.classList.add('opened');
+                    
+                    // Start floating hearts
+                    const heartInterval = setInterval(() => {
+                        if (isOpened) createHeart();
+                    }, 600);
+                }, 800);
+            }
+        });
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 8 + 3;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = '50%';
+            particle.style.bottom = '45%';
+            particle.style.animationDelay = Math.random() * 0.5 + 's';
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 150 + 50;
+            particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+            particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+            
+            particlesContainer.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 4000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💕';
+            heart.style.left = (30 + Math.random() * 40) + '%';
+            heart.style.bottom = '30%';
+            heart.style.animationDelay = Math.random() * 0.5 + 's';
+            
+            particlesContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
